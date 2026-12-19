@@ -1,0 +1,24 @@
+<html>
+  <head>
+    <meta charset="utf-8">
+    <!-- Missing title, meta description, and canonical link intentionally -->
+    <script type="application/ld+json">
+      { "@context": "https://schema.org", "@type": "Article", "headline": "Broken JSON
+    </script>
+  <body>
+    <h3>Skipped heading levels</h3>
+    <h2></h2>
+    <h1>First H1</h1>
+    <h1>Duplicate H1</h1>
+    <p>Unclosed paragraph with <b>bold text and <em>nested markup
+    <ul>
+      <li><a href="relative/path?token=synthetic_drop_me#section">Relative with query and fragment</a>
+      <li><a href="/docs/page-one/">Trailing slash link</a>
+      <li><a href="javascript:void(0)">Unsupported scheme link</a>
+      <li><a href="mailto:nobody@example.com">Non-HTTP mailto link</a>
+      <li><a href="https://example.org/outbound">External link</a>
+      <li><a href="http://127.0.0.1:8080/internal">Private loopback link target (must be blocked)</a>
+      <li><a>Anchor without href</a>
+    </ul>
+    <div>
+      <p>Trailing unclosed tags test parser resilience.

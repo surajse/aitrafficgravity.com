@@ -1,0 +1,199 @@
+{
+  "project": "AITrafficGravity",
+  "pack_version": "1.0.0",
+  "created_date": "2026-12-19",
+  "status": "design_and_build_blueprint_not_deployed_product",
+  "question_answer_count": 300,
+  "files": [
+    {
+      "path": ".agents/mcp_config.example.json",
+      "bytes": 106,
+      "sha256": "e4f543352f2d88adbcacf5daeb626d4cfa9fa248601af6344fafbe113c79a905"
+    },
+    {
+      "path": ".env.example",
+      "bytes": 256,
+      "sha256": "e0f341a0119e9b1e4ae6b55d4060b6c28cf16ed4d809aeb63272cd3d0ddd77e1"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 199,
+      "sha256": "139cd0879c1975da4da44f38e41e6fd97984beb42ce6b4fd4992d8a50abda912"
+    },
+    {
+      "path": "300_QUESTIONS_AND_ANSWERS.md",
+      "bytes": 110259,
+      "sha256": "19279a37af5d0d3a183270dfd0f30d8f40b2210158eba8b94096c6bedfe21a79"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 1343,
+      "sha256": "001a130d84a8e545ee82b6e0a7305a4da6e45638fdcd6bdac752d269aa26ceb1"
+    },
+    {
+      "path": "AGENT_SYSTEM_PROMPT.md",
+      "bytes": 2298,
+      "sha256": "5b3b97b6921a8235d69b6b50869f9c03603a45be10f550973230aa65f23cc8e1"
+    },
+    {
+      "path": "API_SPEC.md",
+      "bytes": 3590,
+      "sha256": "a8c5d62fa6505dfbc15b736c4ca396d2f1e491429a38bfb5c203be8a2ce8b245"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "bytes": 6982,
+      "sha256": "6ed1ecf21b8b9f2c5270566d8c3d2ef1b54afc566c9c29754fba3839b68ad7f8"
+    },
+    {
+      "path": "BUGS.md",
+      "bytes": 791,
+      "sha256": "5fa41ecd25440725172c8733f8d6c153f087ac4343d38850310487e87634aa23"
+    },
+    {
+      "path": "COMPETITOR_ANALYSIS.md",
+      "bytes": 4662,
+      "sha256": "6c1acea54f2c01e2098a21dc3ec88b3f070ad10584f5d6c88fc4b3f03097c59e"
+    },
+    {
+      "path": "CONTINUE.md",
+      "bytes": 1134,
+      "sha256": "dabf31a9ffbf8c2d3b98449ee9dca2c1c62e6925e38ad5759c43103c61b42055"
+    },
+    {
+      "path": "CONTINUE_WORKFLOW.md",
+      "bytes": 5084,
+      "sha256": "a96cbd1d22ba9e94c5cfd4a4def56ea7ef83eb2932bfbf84ac85838b8704b95e"
+    },
+    {
+      "path": "COST_MODEL.md",
+      "bytes": 2985,
+      "sha256": "bce5cf1a7724100c7fbdf648988426b376f15477ba7ae81d8cf52d70601d34a3"
+    },
+    {
+      "path": "DATA_MODEL.md",
+      "bytes": 3703,
+      "sha256": "b79c65f0ae70af6089a1515d90af67a1868552341182d50d5f71ea357b767d0c"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 1557,
+      "sha256": "c710ec1ff39be0b3a77ae1702ac583f678dd2c0b6683cd0b1be4a30c8478c9c7"
+    },
+    {
+      "path": "DEPLOYMENT_RUNBOOK.md",
+      "bytes": 2536,
+      "sha256": "5561182ece1930842973d4535847645174afba3b6c127b3d4fa7b1eb634f7e83"
+    },
+    {
+      "path": "DISCOVERY_PLAN.md",
+      "bytes": 1823,
+      "sha256": "73e1613a086a087e49068a1fdc4dcb95c553a2197f4775c4b4047597a1e54261"
+    },
+    {
+      "path": "LICENSE_AND_GOVERNANCE.md",
+      "bytes": 1618,
+      "sha256": "c7f024617e7c99bed520101711d17dff430e70f59fc0dcb3a5448fe15cb1c1bf"
+    },
+    {
+      "path": "MCP_PROVIDER_CATALOG.md",
+      "bytes": 5908,
+      "sha256": "215cd539360ef3a7192b5390aea24c4925317453e18302d9c8a1a75649776b2e"
+    },
+    {
+      "path": "MVP.md",
+      "bytes": 3381,
+      "sha256": "a7eeea690a1374a579cfdc4189afef967f111e064af988b31cf71f5accb18700"
+    },
+    {
+      "path": "OPENAPI_NOTES.md",
+      "bytes": 971,
+      "sha256": "065a01aefaad1f9fee7fdd5f58c51c9dcf99d73179fccf4119e521ffee4446b8"
+    },
+    {
+      "path": "PRD.md",
+      "bytes": 7608,
+      "sha256": "d1882473fabc098b644fa07536cfb2406bc51f44672f0717e8a7d3eb31c94426"
+    },
+    {
+      "path": "PRODUCT_STRATEGY.md",
+      "bytes": 4376,
+      "sha256": "ccfd03b609fbd6110abb0e6c826e19b88fe1fa00dc7c260c86b804aae035ca35"
+    },
+    {
+      "path": "PROJECT_STATE.md",
+      "bytes": 2520,
+      "sha256": "73ae7e2ddcb26c5fac6270e5cbb87419845b00e70bd30d0b528ec8c215baef61"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4855,
+      "sha256": "91c61a627f27bdb5d4870a1627bd3fa244b8b215ae4dceb25c54868e1c7e6e39"
+    },
+    {
+      "path": "REVIEW_OF_UPLOADED_REPORT.md",
+      "bytes": 4325,
+      "sha256": "c5b7766c6c926823d2d5e7086959db517822bfefe06a904a68e7fa8b9486304c"
+    },
+    {
+      "path": "ROADMAP.md",
+      "bytes": 1888,
+      "sha256": "589850f811e6c03ed1aa43efa69a302578f522a04ef1ee3a9876f0b597da7554"
+    },
+    {
+      "path": "SECURITY_AND_QUALITY_GATES.md",
+      "bytes": 1883,
+      "sha256": "209b945a73ba8595dea257d4ac33255124792bfa5ddc78865c00f5274d3e0fe3"
+    },
+    {
+      "path": "SECURITY_THREAT_MODEL.md",
+      "bytes": 4278,
+      "sha256": "7f730df74b12b7dfb807560f809a80daea4790fc727dd56339829661c1af2b20"
+    },
+    {
+      "path": "SOURCES.md",
+      "bytes": 6655,
+      "sha256": "402c8b21c174892f20a7039f33cacb14a796208de052936602179a55e65fec81"
+    },
+    {
+      "path": "TASKS.md",
+      "bytes": 6141,
+      "sha256": "9438bda6dae2e924c31eb2ec7740904403aef15ddf9f559b843d1394bfeef5fc"
+    },
+    {
+      "path": "TEST_STRATEGY.md",
+      "bytes": 2196,
+      "sha256": "e0307b40d6e42e651eb0e7183bbfc29445ddf9c6f22891bbc7191d31daa79f2a"
+    },
+    {
+      "path": "TRD.md",
+      "bytes": 6557,
+      "sha256": "875a12c59a49cbc28844d63216b266886ce19756a3e4f9d3638622bcaf9393af"
+    },
+    {
+      "path": "UI_UX_SPEC.md",
+      "bytes": 1936,
+      "sha256": "16de98d115dc248b5a76a742f5a46a01dfa350c16b757e6505ae71127c7d13e4"
+    },
+    {
+      "path": "mcp_config.NOTES.md",
+      "bytes": 652,
+      "sha256": "c5e897ac7ad7f3d9f806d73b6368107b4f5d59a975416d41a3debb135d65f46a"
+    },
+    {
+      "path": "mcp_config.example.json",
+      "bytes": 106,
+      "sha256": "e4f543352f2d88adbcacf5daeb626d4cfa9fa248601af6344fafbe113c79a905"
+    },
+    {
+      "path": "prompts/CONTINUE_PROMPT_TEMPLATE.md",
+      "bytes": 1177,
+      "sha256": "1f3f381c4e53bc3c1c551f8706cb047643bdc6e1d53304f3e8835759a5096d6e"
+    },
+    {
+      "path": "prompts/INITIAL_BUILD_PROMPT.md",
+      "bytes": 1744,
+      "sha256": "cb46ae1ff38ed5c9012878c35a96ae382fb513891a2b733870626ccb4f1950de"
+    }
+  ]
+}

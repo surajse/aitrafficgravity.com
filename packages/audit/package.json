@@ -1,0 +1,24 @@
+{
+  "name": "@aitrafficgravity/audit",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@aitrafficgravity/core": "workspace:*",
+    "@aitrafficgravity/schemas": "workspace:*",
+    "htmlparser2": "12.0.0"
+  },
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

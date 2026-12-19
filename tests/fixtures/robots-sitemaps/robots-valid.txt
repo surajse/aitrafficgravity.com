@@ -1,0 +1,13 @@
+# Synthetic robots.txt fixture (documentation-only domain: example.com)
+# Reminder: robots.txt expresses crawler preferences only; it is NOT a security control.
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+
+User-agent: ExampleSearchBot
+Allow: /docs/
+Disallow: /tmp/
+
+Sitemap: https://example.com/sitemap.xml

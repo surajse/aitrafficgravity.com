@@ -1,0 +1,22 @@
+{
+  "name": "@aitrafficgravity/cli-gravity",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "bin": {
+    "gravity": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@aitrafficgravity/audit": "workspace:*",
+    "@aitrafficgravity/core": "workspace:*",
+    "@aitrafficgravity/log-import": "workspace:*",
+    "@aitrafficgravity/schemas": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

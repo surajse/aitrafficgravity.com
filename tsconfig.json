@@ -1,0 +1,10 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/schemas" },
+    { "path": "./packages/core" },
+    { "path": "./packages/audit" },
+    { "path": "./packages/log-import" },
+    { "path": "./cli/gravity" }
+  ]
+}

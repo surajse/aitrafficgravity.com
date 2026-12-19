@@ -1,0 +1,9 @@
+# Synthetic malformed robots.txt fixture for parser resilience testing
+Disallow /missing-colon
+User-agent:
+   Allow:   /spaced-path   
+Unknown-Directive: value-without-standard-meaning
+Crawl-delay: not-a-number
+Sitemap: not-a-valid-url
+User-agent: ExampleBot	
+Disallow: /tab-and-unusual-spacing/

@@ -1,0 +1,8 @@
+192.0.2.10 - - [19/Dec/2026:10:00:00 +0000] "GET /docs/getting-started HTTP/1.1" 200 4123 "https://example.org/ref" "Mozilla/5.0 (compatible; ExampleBrowser/1.0)"
+198.51.100.20 - - [19/Dec/2026:15:30:05 +0530] "GET /baseline?utm_source=synthetic_drop_me HTTP/1.1" 200 2048 "-" "Mozilla/5.0 (compatible; UnknownClient/0.1)"
+203.0.113.30 - - [19/Dec/2026:10:01:00 +0000] "GET /robots.txt HTTP/1.1" 200 256 "-" "GenericSyntheticBot/1.0 (+https://example.com/bot)"
+192.0.2.40 - - [19/Dec/2026:10:02:00 +0000] "GET /docs/reference HTTP/1.1" 200 5120 "-" "ExampleSearchBot/1.0 (+https://example.com/searchbot)"
+198.51.100.50 - - [19/Dec/2026:10:03:00 +0000] "GET /docs/reference HTTP/1.1" 404 512 "-" "SpoofedExampleSearchBot/1.0 (+https://example.net/not-official)"
+203.0.113.60 - - [19/Dec/2026:10:04:00 +0000] "GET /pricing HTTP/1.1" 200 1800 "https://example.org/answer-link" "Mozilla/5.0 (compatible; ExampleBrowser/1.0)"
+THIS IS A MALFORMED LOG LINE WITHOUT QUOTES OR TIMESTAMP
+192.0.2.70 - - [not-a-valid-date] "BROKEN" 999 - "-" "-"
