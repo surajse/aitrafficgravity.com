@@ -94,6 +94,26 @@ describe("audit rule pack", () => {
     }
   });
 
+  it("skips HTML/metadata SEO findings on non-HTML resources like robots.txt and sitemap.xml (BUG-2026-003)", () => {
+    for (const contentType of ["text/plain; charset=utf-8", "application/xml"]) {
+      const findings = evaluatePageRules({
+        observation: makeBaselineObservation({
+          url: "https://example.com/non-html",
+          statusCode: 200,
+          contentType,
+          canonicalUrl: null,
+          title: null,
+          metaDescription: null,
+          headingCounts: { h1: 0, h2: 0, h3: 0, h4: 0, h5: 0, h6: 0 },
+          structuredDataStatus: "none",
+        }),
+        mode: "public_url",
+        lang: null,
+      });
+      expect(findings).toEqual([]);
+    }
+  });
+
   it("suppresses HTML/metadata SEO findings on 4xx/5xx error pages (BUG-2026-002)", () => {
     for (const statusCode of [403, 404, 500]) {
       const findings = evaluatePageRules({

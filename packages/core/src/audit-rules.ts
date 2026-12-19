@@ -182,6 +182,14 @@ function makeFinding(input: {
   });
 }
 
+function isHtmlContentType(contentType: string | null): boolean {
+  if (contentType === null) {
+    return true;
+  }
+  const mime = (contentType.split(";")[0] ?? "").trim().toLowerCase();
+  return mime === "text/html" || mime === "application/xhtml+xml" || mime === "";
+}
+
 /**
  * Evaluates deterministic, observed-on-scan audit rules for a single page.
  * Does not claim model ingestion, training, answer inclusion, or citations.
@@ -226,6 +234,11 @@ export function evaluatePageRules(input: AuditPageInput): readonly AuditFinding[
       );
       return findings.sort(compareFindings);
     }
+  }
+
+  // Do not evaluate HTML/metadata/structured-data rules against non-HTML resources (e.g. robots.txt, sitemap.xml).
+  if (!isHtmlContentType(observation.contentType)) {
+    return findings.sort(compareFindings);
   }
 
   if (observation.title === null || observation.title.trim().length === 0) {

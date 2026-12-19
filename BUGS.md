@@ -42,6 +42,25 @@ Residual risk / workaround: Soft-404 pages returning HTTP 200 are still evaluate
 Owner: AITrafficGravity agent (live self-test fix)
 ```
 
+```text
+ID: BUG-2026-003
+Severity: P3
+Status: VERIFIED
+Environment: Windows 11 Pro 10.0.26300 / Node v24.21.0 / pnpm 10.34.10 / gravity audit 0.0.0
+Component: packages/core/src/audit-rules.ts (evaluatePageRules)
+Reproduction steps: Run `node cli/gravity/dist/index.js audit https://aitrafficgravity.com --max-pages 10` when the homepage links to `/robots.txt` and `/sitemap.xml`.
+Expected: Skip HTML/metadata/structured-data SEO rules for non-HTML content types (`text/plain`, `application/xml`).
+Actual: Emitted `html.missing-h1`, `html.missing-title`, `html.missing-canonical`, `html.missing-meta-description`, and `structured-data.none` on `robots.txt` and `sitemap.xml`.
+Evidence/logs (redacted): Live audit report reports/live-check.md (3 pages visited, HTTP 200 OK).
+Customer/data/security impact: Noisy false-positive HTML SEO findings when crawlers visit linked non-HTML resources.
+Root cause: `evaluatePageRules` did not check `observation.contentType` before evaluating HTML rules.
+Fix commit / files: packages/core/src/audit-rules.ts (added `isHtmlContentType` early return).
+Regression test: packages/core/test/audit-rules.test.ts ("skips HTML/metadata SEO findings on non-HTML resources like robots.txt and sitemap.xml (BUG-2026-003)").
+Verification command and result: pnpm.cmd test (103/103 Node tests PASS) + live re-audit of https://aitrafficgravity.com (0 critical/high/medium/low).
+Residual risk / workaround: Resources with missing `contentType: null` are still evaluated as HTML.
+Owner: AITrafficGravity agent (live self-test fix)
+```
+
 ## Required bug template
 
 ```text
