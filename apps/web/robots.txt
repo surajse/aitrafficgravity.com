@@ -1,0 +1,5 @@
+# robots.txt expresses crawler preferences only; it is not authentication or access control.
+User-agent: *
+Allow: /
+
+Sitemap: https://aitrafficgravity.com/sitemap.xml
