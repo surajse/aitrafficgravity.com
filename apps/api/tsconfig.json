@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "lib": ["ES2023", "WebWorker"],
+    "types": []
+  },
+  "references": [{ "path": "../../packages/schemas" }, { "path": "../../packages/core" }],
+  "include": ["src/**/*.ts"]
+}

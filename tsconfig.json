@@ -5,6 +5,7 @@
     { "path": "./packages/core" },
     { "path": "./packages/audit" },
     { "path": "./packages/log-import" },
-    { "path": "./cli/gravity" }
+    { "path": "./cli/gravity" },
+    { "path": "./apps/api" }
   ]
 }

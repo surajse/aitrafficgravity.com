@@ -1,10 +1,10 @@
 # Project state — source of truth
 
 **Project:** AITrafficGravity  
-**Repo status:** Phase 0 complete (`T000`–`T004`). Phase 1 engineering complete (`T010`–`T018`; `T019` READY human-led pilot). Phase 2 engineering complete (`T020`–`T024` DONE; `97/97` Vitest tests pass; `T025` READY — requires real redacted pilot logs). No `.git` repository, no `.env`, no active `.agents/mcp_config.json`, no provider accounts connected.  
-**Current phase:** Phase 2 — human-gated validation (`T020`–`T024` DONE; `T019` & `T025` READY — both require real human input).  
+**Repo status:** **ALL autonomous engineering tasks in Phases 0, 1, 2, 3 (local), and 5 (local) are DONE!** (`101/101` Node tests + `16/16` `workerd` tests pass; `BUG-2026-001` fixed & verified; `T053` decision: **HOLD** public MCP release). Remaining tasks (`T019`, `T025`, `T037`, `T040`–`T042`, `T060`–`T063`) all require real human pilot input, legal/account setup, or explicit deployment approval.  
+**Current phase:** Awaiting human pilot & governance decisions (`T019`, `T025`, `ADR-007`, contact email, `T037` blockers).  
 **Date initialized:** 19 December 2026.  
-**Last updated:** 19 December 2026 (T024 local log import preview/export & `gravity import`).
+**Last updated:** 19 December 2026 (T053 public MCP release decision ADR).
 
 ## Confirmed
 
@@ -66,7 +66,18 @@
 - [x] T022 — Bounded, runtime-agnostic `cloudflare_http_jsonl` parser (`cloudflare-http-jsonl-1.0.0`) in `packages/log-import/src/cloudflare-jsonl.ts` + shared `normalize.ts` (`5/5` new tests; `88/88` total pass, `ADR-029`).
 - [x] T023 — Pure, linear-time UA-only classifier (`ua-rules-1.0.0`) in `packages/core/src/ua-classifier.ts` enforcing `ADR-003` with `Google-Extended` excluded (`6/6` new tests; `94/94` total pass, `ADR-030`).
 - [x] T024 — Local log import preview/export (`packages/log-import/src/import-report.ts`) and `gravity import` CLI command with JSON/Markdown/NDJSON exports and 50 MiB file cap (`3/3` new tests; `97/97` total pass, `ADR-031`).
-- [ ] Private local Git repo bootstrap (awaiting owner action/approval; see `ADR-011`).
+- [x] Local Git repo bootstrapped & pushed to `https://github.com/surajse/aitrafficgravity.com.git` (`main`, commit `7b4be74`).
+- [x] T030 — Conditional hosting/auth/DB ADR (`ADR-032`) based on current Cloudflare docs (`SOURCES.md` #26); real pilot demand (`T019`/`T025`) still unmeasured.
+- [x] T031 — Local `apps/api` Hono/`workerd` PoC (`hono@5.0.3`, `wrangler@4.176.0`, `@cloudflare/vitest-plugin@1.13.0`, `5/5` `workerd` tests pass; `97/97` Node tests pass, `ADR-033`).
+- [x] T032 — D1/SQLite initial migration `0001_initial_schema.sql` (`ADR-003` SQL `CHECK`, idempotency unique key, zero IP/cookie/query columns) + `apps/api/src/authz.ts` tenant RBAC (`99/99` Node + `8/8` `workerd` tests pass, `ADR-034`).
+- [x] T033 — `SiteAndImportService` (`apps/api/src/service.ts`) + `createApiApp` site verification & import routes (`99/99` Node + `10/10` `workerd` tests pass, `ADR-035`).
+- [x] T034 — Read-only `/observations`, `/metrics`, `/audits/:auditId`, `/exports` API routes + XSS-safe zero-dependency `renderReadOnlyDashboardHtml` (`99/99` Node + `12/12` `workerd` tests pass, `ADR-036`).
+- [x] T035 — Bounded dry-run-by-default retention helper (`apps/api/src/retention.ts`) + backup/restore drill (`apps/api/migrations/README.md`) verified in `node:sqlite` (`101/101` Node + `12/12` `workerd` tests pass, `ADR-037`).
+- [x] T036 — Local staging RC quality/security/dependency gates verified (`101/101` Node + `12/12` `workerd`, `pnpm audit --prod` exit 0, `29` first-party `src/` files / `0` dangerous-pattern hits, `ADR-038`); `T037` remains `BLOCKED`.
+- [x] T050 — Evaluated `@modelcontextprotocol/sdk@1.32.3` (MIT, `zod@^4.0`) and MCP `2026-07-28` stateless Streamable HTTP + Antigravity `serverUrl` compatibility (`ADR-039`, `SOURCES.md` #27).
+- [x] T051 — Stateless read-only `POST /mcp` handler (`apps/api/src/mcp.ts`) exposing `list_sites`, `get_metrics`, `get_audit`, `export_report` with `Origin` check, authz, rate limit hook, and Zod args (`101/101` Node + `14/14` `workerd` tests pass, `ADR-040`).
+- [x] T052 — Adversarial prompt-injection, prototype-pollution (`BUG-2026-001` fixed & verified), scope, and oversize tests in `apps/api/test/mcp-adversarial.test.ts` (`101/101` Node + `16/16` `workerd` tests pass, `ADR-041`).
+- [x] T053 — Recorded `ADR-042`: **HOLD / DEFER** public MCP release until `T019`, `T025`, `T037`, and live Antigravity client handshake verification are complete.
 - [ ] Customer discovery & 5-user pilot (`T019` — requires real human users; cannot be fabricated by AI).
 - [x] Local CLI v0.1 engineering implementation (`T010`–`T018`; live HTTPS TLS test & `T019` pilot remain).
 

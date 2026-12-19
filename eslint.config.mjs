@@ -18,7 +18,11 @@ export default [
     languageOptions: {
       parserOptions: {
         projectService: {
-          allowDefaultProject: ["eslint.config.mjs", "vitest.config.ts"],
+          allowDefaultProject: [
+            "eslint.config.mjs",
+            "vitest.config.ts",
+            "apps/api/vitest.config.ts",
+          ],
         },
         tsconfigRootDir: import.meta.dirname,
       },
@@ -80,6 +84,16 @@ export default [
       parserOptions: {
         projectService: false,
         project: "./tests/security/tsconfig.json",
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+  },
+  {
+    files: ["apps/api/test/**/*.ts"],
+    languageOptions: {
+      parserOptions: {
+        projectService: false,
+        project: "./apps/api/tsconfig.test.json",
         tsconfigRootDir: import.meta.dirname,
       },
     },

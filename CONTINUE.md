@@ -1,22 +1,20 @@
 # Next action for Antigravity
 
-**Last completed task:** `T024 — Implement import preview/export` (`DONE` on `2026-12-19`; `packages/log-import/src/import-report.ts` + `gravity import` CLI, `3/3` new tests, `97/97` total Vitest tests pass, `ADR-031`)  
-**All autonomous Phase 0, Phase 1, and Phase 2 engineering tasks are DONE!**  
-**Next tasks (`READY`, BOTH require real human input — never fabricate!):**
-- `T019 — Five-user pilot and report usability iteration` (requires 5 real human pilot users running `gravity audit`)
-- `T025 — Validate data quality with pilot logs` (requires 2–3 real, authorized, **redacted** pilot access-log samples with schema & timezone notes)  
-**Rule:** Do **not** fabricate pilot users, interviews, quotes, or real customer log validation. Do **not** jump ahead to Phase 3 (`T030`) hosting/auth/DB decisions without measured pilot demand (`T025` is a prerequisite of `T030`).
+**Last completed task:** `T053 — Decide whether public MCP release is justified` (`DONE` on `2026-12-19`; `ADR-042`: **HOLD / DEFER** public MCP release)  
+**All autonomous backlog tasks are now DONE!**
 
-## Manual actions needed from the project owner right now
+## Remaining Tasks (ALL require human input, real pilot data, legal readiness, or explicit approval)
 
-1. **Choose open-source license (`ADR-007`):** Review `LICENSE_DECISION_PROPOSAL.md` and approve Apache-2.0 or another license before sharing externally.
-2. **Initialize local Git repository (`ADR-011`):** Run `git init -b main` locally (or explicitly approve me to run it — no remote created without approval).
-3. **Set real contact channels:** Decide real reporting contacts for `SECURITY.md` and `CODE_OF_CONDUCT.md` before sharing publicly.
-4. **`T019` — Five-user pilot:** Share `node cli/gravity/dist/index.js` with 5 real users (technical SEO, dev-led SaaS, or publisher) to run `gravity audit` on authorized sites. Capture: setup time, first useful finding, false positives, confusing wording, and whether they made a real fix or requested repeat runs.
-5. **`T025` — Real redacted pilot logs:** Collect 2–3 authorized, **redacted** (no real PII/cookies/auth tokens) server/CDN access-log samples (e.g., nginx `log_format`, Cloudflare Logpush export) with schema and timezone notes so we can run `gravity import` on real formats and document true parser error rates and precision limitations.
+1. **`T019` — Five-user pilot (`READY`, human-led):** Share built CLI with 5 real users on authorized sites and capture honest feedback.
+2. **`T025` — Validate pilot logs (`READY`, human-led):** Collect 2–3 authorized, redacted nginx/Cloudflare log samples with schema/timezone notes.
+3. **Governance & Repo (`ADR-007`, `ADR-015`, `ADR-016`):**
+   - Choose and approve open-source license (`LICENSE_DECISION_PROPOSAL.md`).
+   - Confirm public contact email for `SECURITY.md` and `CODE_OF_CONDUCT.md`.
+   - Approve pushing local `T030`–`T053` commits to `origin/main` (`https://github.com/surajse/aitrafficgravity.com.git`).
+   - Pin GitHub Actions commit SHAs in `.github/workflows/ci.yml`.
+4. **Phase 4 (`T040`–`T042`, AXP):** Blocked on `T019` & `T025`.
+5. **Phase 3 Production (`T037`, `BLOCKED`):** Requires real Auth provider, D1/Postgres adapter, real DNS TXT verifier, rate limiting/CORS, live HTTPS TLS SNI test, and separate explicit human approval.
+6. **Phase 6 Commercial (`T060`–`T063`, `BLOCKED`):** Requires validated willingness-to-pay (`T025`/`T034`), legal/Dodo readiness, and separate explicit human approval.
 
-## Ready-to-run instruction (for next `continue`)
-
-- **If the owner provides real `T019` pilot feedback:** analyze it honestly, record value-gate decision in `PROJECT_STATE.md` / `DECISIONS.md`, create any scoped UX/rule fix tasks, and update `T019`.
-- **If the owner provides real redacted `T025` pilot log samples:** run `gravity import` locally against them (do **not** commit real/raw logs to the repo), record exact parser error rates, schema mismatches, timezone quirks, and precision limitations, fix any parser bugs with synthetic regression tests, and update `T025`.
-- **If the owner provides neither yet:** stop and remind the owner clearly that both `T019` and `T025` are human-gated (do **not** fabricate pilot results or jump to `T030` prematurely unless the owner explicitly approves a decision ADR scoping Phase 3).
+## Ready-to-run instruction
+When the owner returns with any of the items above (e.g., `"T030–T053 commit & push"`, `"Apache-2.0 approve, contact email: ..."`, real `T019` feedback, or real redacted `T025` log samples), execute strictly that scoped item and pause. Never fabricate pilot results, deploy, or enable billing autonomously.

@@ -42,13 +42,13 @@
 
 | ID | Task | Depends on | Acceptance criteria | Initial status |
 |---|---|---|---|---|
-| T030 | Decide hosting/auth/DB from current docs and measured demand | T025 | ADR with cost, compatibility and migration plan | TODO |
-| T031 | Worker/API proof-of-concept if selected | T030 | workerd runtime tests pass; no production deploy | TODO |
-| T032 | Schema migrations and tenant authorization model | T031 | cross-tenant negative tests pass | TODO |
-| T033 | Site verification and import API | T032 | ownership flow and idempotency tests pass | TODO |
-| T034 | Dashboard read-only views and exports | T033 | evidence provenance is visible and UI tests pass | TODO |
-| T035 | Retention, deletion, backup/restore | T034 | retention tests and restore drill documented | TODO |
-| T036 | Staging release candidate | T035 | full quality/security gates pass; human approval pending | TODO |
+| T030 | Decide hosting/auth/DB from current docs and measured demand | T025 | ADR with cost, compatibility and migration plan | DONE |
+| T031 | Worker/API proof-of-concept if selected | T030 | workerd runtime tests pass; no production deploy | DONE |
+| T032 | Schema migrations and tenant authorization model | T031 | cross-tenant negative tests pass | DONE |
+| T033 | Site verification and import API | T032 | ownership flow and idempotency tests pass | DONE |
+| T034 | Dashboard read-only views and exports | T033 | evidence provenance is visible and UI tests pass | DONE |
+| T035 | Retention, deletion, backup/restore | T034 | retention tests and restore drill documented | DONE |
+| T036 | Staging release candidate | T035 | full quality/security gates pass; human approval pending | DONE |
 | T037 | Production deploy | T036 | only after separate explicit human approval | BLOCKED |
 
 ## Phase 4 — AXP
@@ -63,10 +63,10 @@
 
 | ID | Task | Depends on | Acceptance criteria | Initial status |
 |---|---|---|---|---|
-| T050 | Evaluate official MCP SDK/version and client compatibility | T034 | protocol ADR and conformance plan | TODO |
-| T051 | Implement read-only tools over service layer | T050,T034 | authz, rate limit, pagination, error tests pass | TODO |
-| T052 | Test with Antigravity and adversarial tool results | T051 | tool result injection and scope tests pass | TODO |
-| T053 | Decide whether public MCP release is justified | T052 | pilot workflow and security review documented | TODO |
+| T050 | Evaluate official MCP SDK/version and client compatibility | T034 | protocol ADR and conformance plan | DONE |
+| T051 | Implement read-only tools over service layer | T050,T034 | authz, rate limit, pagination, error tests pass | DONE |
+| T052 | Test with Antigravity and adversarial tool results | T051 | tool result injection and scope tests pass | DONE |
+| T053 | Decide whether public MCP release is justified | T052 | pilot workflow and security review documented | DONE |
 
 ## Phase 6 — commercial options (future)
 
