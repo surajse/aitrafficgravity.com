@@ -38,15 +38,18 @@ jobs:
       - name: Check formatting
         run: pnpm format:check
 
-      - name: Lint
-        run: pnpm lint
-
+      # Build workspace packages before type-checked ESLint so dist/*.d.ts declarations exist on clean runners.
       - name: Build
         run: pnpm build
+
+      - name: Lint
+        run: pnpm lint
 
       - name: Typecheck
         run: pnpm typecheck
 
-      # Stub only in T002; automated unit/integration/security tests arrive in T010+.
       - name: Test
         run: pnpm test
+
+      - name: Test (workerd runtime)
+        run: pnpm --filter @aitrafficgravity/api test:workerd
