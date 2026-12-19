@@ -57,7 +57,7 @@ describe("audit rule pack", () => {
     const findings = evaluatePageRules({
       observation: makeBaselineObservation({
         url: "https://example.com/malformed",
-        statusCode: 404,
+        statusCode: 200,
         canonicalUrl: null,
         title: null,
         metaDescription: null,
@@ -78,7 +78,6 @@ describe("audit rule pack", () => {
     const ids = new Set(findings.map((f) => f.ruleId));
     expect(ids).toEqual(
       new Set([
-        "http.status-error",
         "html.missing-title",
         "html.missing-meta-description",
         "html.missing-canonical",
@@ -92,6 +91,24 @@ describe("audit rule pack", () => {
     );
     for (const finding of findings) {
       expect(() => AuditFindingSchema.parse(finding)).not.toThrow();
+    }
+  });
+
+  it("suppresses HTML/metadata SEO findings on 4xx/5xx error pages (BUG-2026-002)", () => {
+    for (const statusCode of [403, 404, 500]) {
+      const findings = evaluatePageRules({
+        observation: makeBaselineObservation({
+          url: "https://example.com/error",
+          statusCode,
+          canonicalUrl: null,
+          title: `${statusCode} Error`,
+          metaDescription: null,
+          structuredDataStatus: "none",
+        }),
+        mode: "public_url",
+        lang: null,
+      });
+      expect(findings.map((f) => f.ruleId)).toEqual(["http.status-error"]);
     }
   });
 

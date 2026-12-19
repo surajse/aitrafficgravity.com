@@ -23,6 +23,25 @@ Residual risk / workaround: Keep strict body-size caps (256 KiB) to bound recurs
 Owner: AITrafficGravity agent (T052)
 ```
 
+```text
+ID: BUG-2026-002
+Severity: P3
+Status: VERIFIED
+Environment: Windows 11 Pro 10.0.26300 / Node v24.21.0 / pnpm 10.34.10 / gravity audit 0.0.0
+Component: packages/core/src/audit-rules.ts (evaluatePageRules)
+Reproduction steps: Run `node cli/gravity/dist/index.js audit https://aitrafficgravity.com --max-pages 10` when origin returns HTTP 403 Forbidden.
+Expected: Emit only `http.status-error` for 4xx/5xx error pages.
+Actual: Also emitted `html.missing-canonical`, `html.missing-lang`, `html.missing-meta-description`, and `structured-data.none` against the 403 error HTML body.
+Evidence/logs (redacted): Live self-test report reports/self-test.md (HTTP 403, 787 bytes, title "403 Forbidden").
+Customer/data/security impact: Noisy false-positive SEO findings on HTTP error pages (report UX defect).
+Root cause: `evaluatePageRules` did not return early after pushing `http.status-error` for `statusCode >= 400`.
+Fix commit / files: packages/core/src/audit-rules.ts (return early after `http.status-error` when `statusCode >= 400`).
+Regression test: packages/core/test/audit-rules.test.ts ("suppresses HTML/metadata SEO findings on 4xx/5xx error pages (BUG-2026-002)").
+Verification command and result: pnpm.cmd test (all 102 Node tests PASS).
+Residual risk / workaround: Soft-404 pages returning HTTP 200 are still evaluated normally.
+Owner: AITrafficGravity agent (live self-test fix)
+```
+
 ## Required bug template
 
 ```text

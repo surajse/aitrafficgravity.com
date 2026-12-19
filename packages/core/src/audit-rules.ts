@@ -224,6 +224,7 @@ export function evaluatePageRules(input: AuditPageInput): readonly AuditFinding[
           },
         }),
       );
+      return findings.sort(compareFindings);
     }
   }
 
