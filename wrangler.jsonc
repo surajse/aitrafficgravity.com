@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "aitrafficgravity-web",
+  "compatibility_date": "2026-12-19",
+  "assets": {
+    "directory": "./apps/web",
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true,
+    },
+  },
+}
