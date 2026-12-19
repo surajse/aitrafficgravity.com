@@ -1,10 +1,10 @@
 # Project state — source of truth
 
 **Project:** AITrafficGravity  
-**Repo status:** **ALL autonomous engineering tasks in Phases 0, 1, 2, 3 (local), and 5 (local) are DONE!** (`101/101` Node tests + `16/16` `workerd` tests pass; `BUG-2026-001` fixed & verified; `T053` decision: **HOLD** public MCP release). Remaining tasks (`T019`, `T025`, `T037`, `T040`–`T042`, `T060`–`T063`) all require real human pilot input, legal/account setup, or explicit deployment approval.  
-**Current phase:** Awaiting human pilot & governance decisions (`T019`, `T025`, `ADR-007`, contact email, `T037` blockers).  
+**Repo status:** **ALL autonomous engineering tasks in Phases 0, 1, 2, 3 (local), and 5 (local) are DONE!** (`103/103` Node tests + `16/16` `workerd` tests pass; `BUG-2026-001`, `BUG-2026-002`, and `BUG-2026-003` fixed & verified; GitHub Actions CI green; `Apache-2.0` `LICENSE` & maintainer contact finalized; static landing page live at `https://aitrafficgravity.com/` HTTP 200; `T053` decision: **HOLD** public MCP release). Remaining tasks (`T019`, `T025`, `T037`, `T040`–`T042`, `T060`–`T063`) all require real human pilot input, legal/account setup, or explicit deployment approval.  
+**Current phase:** Awaiting real human pilot validation (`T019`, `T025`).  
 **Date initialized:** 19 December 2026.  
-**Last updated:** 19 December 2026 (T053 public MCP release decision ADR).
+**Last updated:** 19 December 2026 (durable state synced to commit `ffd972c`).
 
 ## Confirmed
 
@@ -15,15 +15,12 @@
 
 ## Not confirmed / unknown
 
-- GitHub repository URL and owner.
 - Hostinger plan capabilities for app runtime, deploy, SSH, API, backups and current billing terms.
-- Cloudflare account/zone ownership, DNS configuration, plan and willingness to use it.
-- Actual log formats available from first pilot customers.
-- First ICP and validated willingness-to-pay.
-- Open-source license; Apache-2.0 is only a candidate.
-- Exact Node LTS, pnpm, framework and dependency versions at implementation date.
-- Authentication solution, database and hosting decision for hosted phase.
-- Any payment provider legal/account readiness.
+- Cloudflare account/plan limits for future D1/paid usage (static `apps/web` is live on `aitrafficgravity.com`).
+- Actual log formats available from first pilot customers (`T025`).
+- First ICP and validated willingness-to-pay (`T019`, `T060`).
+- Hosted authentication provider and production DB scaling decision (`T037`).
+- Any payment provider legal/account readiness (`T061`, `T063`).
 
 ## Working decisions
 
@@ -78,7 +75,10 @@
 - [x] T051 — Stateless read-only `POST /mcp` handler (`apps/api/src/mcp.ts`) exposing `list_sites`, `get_metrics`, `get_audit`, `export_report` with `Origin` check, authz, rate limit hook, and Zod args (`101/101` Node + `14/14` `workerd` tests pass, `ADR-040`).
 - [x] T052 — Adversarial prompt-injection, prototype-pollution (`BUG-2026-001` fixed & verified), scope, and oversize tests in `apps/api/test/mcp-adversarial.test.ts` (`101/101` Node + `16/16` `workerd` tests pass, `ADR-041`).
 - [x] T053 — Recorded `ADR-042`: **HOLD / DEFER** public MCP release until `T019`, `T025`, `T037`, and live Antigravity client handshake verification are complete.
-- [x] Governance finalized — `Apache-2.0` `LICENSE` added (`package.json` updated) and `sensuraj007@gmail.com` configured in `SECURITY.md` and `CODE_OF_CONDUCT.md` (`ADR-007`, `ADR-016`).
+- [x] Governance finalized — `Apache-2.0` `LICENSE` added (`package.json` updated) and `sensuraj007@gmail.com` configured in `SECURITY.md` and `CODE_OF_CONDUCT.md` (`ADR-007`, `ADR-016`, commit `5f59a67`).
+- [x] GitHub Actions CI fixed & green (`675115a`: build before type-checked lint + `workerd` tests).
+- [x] Static landing page (`apps/web/index.html`, `robots.txt`, `sitemap.xml`) + root `wrangler.jsonc` deployed (`7ad332c`, `fc6de91`); verified live HTTP 200.
+- [x] Live self-test fixes: `BUG-2026-002` (`bbf6e42`, suppress HTML SEO rules on 4xx/5xx) & `BUG-2026-003` (`ffd972c`, skip HTML SEO rules on non-HTML content types); `103/103` Node + `16/16` `workerd` tests pass.
 - [ ] Customer discovery & 5-user pilot (`T019` — requires real human users; cannot be fabricated by AI).
 - [x] Local CLI v0.1 engineering implementation (`T010`–`T018`; live HTTPS TLS test & `T019` pilot remain).
 
@@ -88,7 +88,7 @@ Verified read-only on `2026-12-19` (T000):
 
 - **OS:** Microsoft Windows 11 Pro `10.0.26300` (Build `26300`, `64-bit`)
 - **Shell:** Windows PowerShell `5.1.26100.10248` (`Desktop`), `ExecutionPolicy`: `Restricted` (blocks `.ps1` shims; use `npm.cmd`, `pnpm.cmd`, `npx.cmd`, `corepack.cmd`)
-- **Git:** `2.56.1.windows.2` (`C:\Program Files\Git\cmd\git.exe`); **no `.git` directory** in workspace or parent directories; global `init.defaultbranch=master`, `core.autocrlf=true`
+- **Git:** `2.56.1.windows.2` (`C:\Program Files\Git\cmd\git.exe`); local repo initialized on `main` tracking `origin/main` (`https://github.com/surajse/aitrafficgravity.com.git`, latest commit `ffd972c`)
 - **Node.js:** `v24.21.0` (`x64`, `win32`, `C:\Program Files\nodejs\node.exe`)
 - **npm:** `11.19.0` (`npm.cmd`)
 - **npx:** `11.19.0` (`npx.cmd`)
@@ -96,5 +96,5 @@ Verified read-only on `2026-12-19` (T000):
 - **corepack:** `0.36.0` (`corepack.cmd`)
 - **Docker:** `29.8.2`, build `7fc2dff`
 - **Python:** `3.14.8` (`C:\Python314\python.exe`); `python3` resolves only to WindowsApps Store alias
-- **Absent:** `gh`, `wrangler`, `cf`, `uv`
+- **Absent globally:** `gh`, `cf`, `uv` (`wrangler@4.176.0` installed locally in root & `apps/api`)
 - **Manifest check:** `MANIFEST.json` baseline verified (`38` listed files + `MANIFEST.json` = `39` files on disk, `0` missing, `0` mismatches) prior to T000 edits to `DECISIONS.md`, `PROJECT_STATE.md`, `TASKS.md`, and `CONTINUE.md`. `MANIFEST.json` intentionally kept unmodified as the original pack snapshot (`ADR-010`).

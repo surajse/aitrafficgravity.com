@@ -1,20 +1,21 @@
 # Next action for Antigravity
 
-**Last completed task:** `T053 — Decide whether public MCP release is justified` (`DONE` on `2026-12-19`; `ADR-042`: **HOLD / DEFER** public MCP release)  
-**All autonomous backlog tasks are now DONE!**
+**Last synced commit:** `ffd972c` (`main...origin/main`, GitHub Actions CI green, `103/103` Node tests + `16/16` `workerd` tests pass)  
+**All autonomous backlog tasks are DONE!**  
+**Completed governance/site milestones:**
+- `Apache-2.0` `LICENSE` + `package.json` + maintainer contact `sensuraj007@gmail.com` (`5f59a67`, `ADR-007`, `ADR-016`)
+- GitHub Actions CI fixed & green (`675115a`: build before lint + `workerd` tests)
+- Static landing page (`apps/web/index.html`, `robots.txt`, `sitemap.xml`) + root `wrangler.jsonc` live at `https://aitrafficgravity.com/` (HTTP 200, `0` critical/high/medium/low findings)
+- Verified bug fixes: `BUG-2026-001` (P2), `BUG-2026-002` (P3), `BUG-2026-003` (P3)
 
-## Remaining Tasks (ALL require human input, real pilot data, legal readiness, or explicit approval)
+## Remaining Tasks (require human input, real pilot data, or explicit approval)
 
-1. **`T019` — Five-user pilot (`READY`, human-led):** Share built CLI with 5 real users on authorized sites and capture honest feedback.
-2. **`T025` — Validate pilot logs (`READY`, human-led):** Collect 2–3 authorized, redacted nginx/Cloudflare log samples with schema/timezone notes.
-3. **Governance & Repo (`ADR-007`, `ADR-015`, `ADR-016`):**
-   - Choose and approve open-source license (`LICENSE_DECISION_PROPOSAL.md`).
-   - Confirm public contact email for `SECURITY.md` and `CODE_OF_CONDUCT.md`.
-   - Approve pushing local `T030`–`T053` commits to `origin/main` (`https://github.com/surajse/aitrafficgravity.com.git`).
-   - Pin GitHub Actions commit SHAs in `.github/workflows/ci.yml`.
+1. **`T019` — Five-user pilot (`READY`, human-led):** Share `https://aitrafficgravity.com/` and `https://github.com/surajse/aitrafficgravity.com` with 5 real users on authorized sites and capture honest feedback.
+2. **`T025` — Validate pilot logs (`READY`, human-led):** Collect 2–3 authorized, **redacted** nginx/Cloudflare sample logs with schema/timezone notes (do not commit raw logs).
+3. **Optional Security Polish (`ADR-015`):** Pin GitHub Actions `@v4` tags to verified commit SHAs in `.github/workflows/ci.yml` and enable GitHub Private Vulnerability Reporting.
 4. **Phase 4 (`T040`–`T042`, AXP):** Blocked on `T019` & `T025`.
-5. **Phase 3 Production (`T037`, `BLOCKED`):** Requires real Auth provider, D1/Postgres adapter, real DNS TXT verifier, rate limiting/CORS, live HTTPS TLS SNI test, and separate explicit human approval.
+5. **Phase 3 Hosted Production (`T037`, `BLOCKED`):** Requires real Auth provider, D1/Postgres adapter, real DNS TXT verifier, rate limiting/CORS, and separate explicit human approval.
 6. **Phase 6 Commercial (`T060`–`T063`, `BLOCKED`):** Requires validated willingness-to-pay (`T025`/`T034`), legal/Dodo readiness, and separate explicit human approval.
 
 ## Ready-to-run instruction
-When the owner returns with any of the items above (e.g., `"T030–T053 commit & push"`, `"Apache-2.0 approve, contact email: ..."`, real `T019` feedback, or real redacted `T025` log samples), execute strictly that scoped item and pause. Never fabricate pilot results, deploy, or enable billing autonomously.
+When the owner returns with real `T019` feedback, redacted `T025` log samples, or an explicit task instruction (e.g., `"pin actions"` or `"commit & push docs"`), execute strictly that scoped item and pause. Never fabricate pilot results, deploy hosted API, or enable billing autonomously.
