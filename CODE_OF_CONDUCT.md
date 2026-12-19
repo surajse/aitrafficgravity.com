@@ -18,6 +18,6 @@ AITrafficGravity aims to maintain a respectful, evidence-driven, and harassment-
 
 ## Reporting and Enforcement
 
-> **Contact channel pending setup:** A public repository and dedicated maintainer contact email have not been configured yet (`ADR-011`). The project owner will publish the official reporting channel before opening the repository to external contributors.
+Report conduct incidents privately to the project maintainer at **`sensuraj007@gmail.com`**.
 
 Maintainers may review reported incidents confidentially and take proportionate action (such as warning, editing/removing offending content, or restricting participation) to protect community safety.

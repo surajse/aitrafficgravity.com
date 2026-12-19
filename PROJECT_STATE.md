@@ -78,6 +78,7 @@
 - [x] T051 — Stateless read-only `POST /mcp` handler (`apps/api/src/mcp.ts`) exposing `list_sites`, `get_metrics`, `get_audit`, `export_report` with `Origin` check, authz, rate limit hook, and Zod args (`101/101` Node + `14/14` `workerd` tests pass, `ADR-040`).
 - [x] T052 — Adversarial prompt-injection, prototype-pollution (`BUG-2026-001` fixed & verified), scope, and oversize tests in `apps/api/test/mcp-adversarial.test.ts` (`101/101` Node + `16/16` `workerd` tests pass, `ADR-041`).
 - [x] T053 — Recorded `ADR-042`: **HOLD / DEFER** public MCP release until `T019`, `T025`, `T037`, and live Antigravity client handshake verification are complete.
+- [x] Governance finalized — `Apache-2.0` `LICENSE` added (`package.json` updated) and `sensuraj007@gmail.com` configured in `SECURITY.md` and `CODE_OF_CONDUCT.md` (`ADR-007`, `ADR-016`).
 - [ ] Customer discovery & 5-user pilot (`T019` — requires real human users; cannot be fabricated by AI).
 - [x] Local CLI v0.1 engineering implementation (`T010`–`T018`; live HTTPS TLS test & `T019` pilot remain).
 

@@ -13,7 +13,7 @@
 
 **Do not open a public issue for a suspected security vulnerability.**
 
-> **Contact channel pending setup:** A public GitHub repository and dedicated security reporting email address have not been configured yet (`ADR-011`). Once the repository owner publishes the repository, enable **GitHub Private Vulnerability Reporting** (or configure a maintainer-owned security contact) and update this section before accepting external users.
+Report suspected security vulnerabilities privately to **`sensuraj007@gmail.com`** (or via GitHub Private Vulnerability Reporting once enabled on `https://github.com/surajse/aitrafficgravity.com`).
 
 When reporting a vulnerability through the configured private channel, include:
 
